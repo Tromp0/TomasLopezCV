@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    @apply bg-canvas text-body antialiased;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    @apply bg-green text-canvas;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-canvas; }
+  ::-webkit-scrollbar-thumb { @apply bg-wire; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-muted; }
+
+  * { @apply border-wire; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-green text-canvas font-semibold
+           text-sm tracking-widest uppercase transition-all duration-200
+           hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2
+           focus-visible:outline-offset-2 focus-visible:outline-green;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-6 py-3 border border-wire text-body font-semibold
+           text-sm tracking-widest uppercase transition-all duration-200
+           hover:border-green hover:text-green focus-visible:outline focus-visible:outline-2
+           focus-visible:outline-offset-2 focus-visible:outline-green;
+  }
+
+  .section-label {
+    @apply font-mono text-green text-xs tracking-[0.2em] uppercase;
+  }
+
+  .nav-link {
+    @apply relative text-muted text-xs tracking-widest uppercase transition-colors duration-200
+           hover:text-body after:absolute after:bottom-0 after:left-0 after:h-px
+           after:w-0 after:bg-green after:transition-all after:duration-200 hover:after:w-full;
+  }
+
+  .metric-value {
+    @apply font-mono text-green text-2xl font-medium leading-none;
+  }
+
+  .metric-label {
+    @apply text-muted text-xs tracking-widest uppercase mt-1;
+  }
+}

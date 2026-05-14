@@ -1,0 +1,121 @@
+@page "/"
+
+<PageTitle>Tomás López Meza — Backend Engineer · .NET & SAP</PageTitle>
+
+<section class="relative min-h-[calc(100vh-4rem)] flex flex-col justify-center overflow-hidden">
+
+    <!-- Background C# code snippet (decorative) -->
+    <div class="absolute inset-0 flex items-center justify-end pr-8 lg:pr-16 pointer-events-none select-none overflow-hidden"
+         aria-hidden="true">
+        <pre class="font-mono text-body text-[11px] leading-relaxed opacity-[0.05] text-left max-w-md">@(_bgCode)</pre>
+    </div>
+
+    <!-- Main content -->
+    <div class="relative z-10 max-w-container mx-auto w-full px-6 lg:px-12 py-24 lg:py-32">
+
+        <p class="section-label mb-8">// backend engineer</p>
+
+        <h1 class="font-sans font-semibold leading-[0.9] tracking-tighter mb-8"
+            style="font-size: clamp(3.5rem, 9vw, 7.5rem)">
+            Tomás<br>
+            <span class="text-green">López</span><br>
+            Meza
+        </h1>
+
+        <div class="w-12 h-[2px] bg-green mb-8"></div>
+
+        <p class="text-body text-lg lg:text-xl font-light leading-relaxed max-w-2xl mb-3">
+            Backend Engineer en SEIDOR. Integro SAP Business One con ecommerce,
+            pasarelas de pago y plataformas externas para empresas de farma,
+            sanidad y retail.
+        </p>
+        <p class="text-muted text-base leading-relaxed max-w-2xl mb-14">
+            Fuera del trabajo armo bots que hablan con LLMs y sistemas IoT
+            industriales porque me gusta ver hasta dónde se puede llevar la cosa.
+        </p>
+
+        <!-- Metrics -->
+        <div class="flex flex-wrap items-start gap-x-10 gap-y-6 mb-14 pb-14 border-b border-wire">
+            <div>
+                <p class="metric-value">3.5+</p>
+                <p class="metric-label">años de experiencia</p>
+            </div>
+            <div class="w-px self-stretch bg-wire hidden md:block"></div>
+            <div>
+                <p class="metric-value">10+</p>
+                <p class="metric-label">clientes empresariales</p>
+            </div>
+            <div class="w-px self-stretch bg-wire hidden md:block"></div>
+            <div>
+                <p class="metric-value">4</p>
+                <p class="metric-label">proyectos propios</p>
+            </div>
+            <div class="w-px self-stretch bg-wire hidden md:block"></div>
+            <div>
+                <p class="metric-value">100%</p>
+                <p class="metric-label">remoto · disponible</p>
+            </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap gap-4">
+            <a href="/projects" class="btn-primary">
+                Ver proyectos
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+            </a>
+            <a href="/contact" class="btn-ghost">
+                Contactar
+            </a>
+        </div>
+
+        <!-- Stack tags -->
+        <div class="mt-16 flex flex-wrap gap-2" aria-label="Stack principal">
+            @foreach (var tag in _stack)
+            {
+                <span class="font-mono text-xs text-muted border border-wire px-3 py-1 hover:border-green hover:text-green transition-colors duration-200">
+                    @tag
+                </span>
+            }
+        </div>
+
+    </div>
+</section>
+
+@code {
+    private static readonly string[] _stack =
+    [
+        "C#", ".NET 8", "ASP.NET Core", "SAP Business One",
+        "SQL Server", "HANA", "Python", "Docker", "Azure"
+    ];
+
+    private const string _bgCode = """
+        public class BackendEngineer : IDeveloper
+        {
+            public string Name => "Tomás López Meza";
+            public string[] Stack => [
+                ".NET", "C#", "SAP B1", "SQL Server"
+            ];
+            public string Location => "Barcelona, España";
+            public bool AvailableForRemote => true;
+            public int YearsOfExperience => 3;
+
+            public async Task<Solution> Solve(Problem p)
+            {
+                var analysis = await AnalyzeAsync(p);
+                var approach = SelectApproach(analysis);
+                return await ImplementAsync(approach);
+            }
+
+            private static string SelectApproach(Analysis a) =>
+                a.Complexity switch
+                {
+                    Complexity.Simple => "Pragmatic & Clean",
+                    Complexity.Medium => "Modular DI",
+                    Complexity.High   => "Domain-Driven",
+                    _                 => "Coffee, then code"
+                };
+        }
+        """;
+}

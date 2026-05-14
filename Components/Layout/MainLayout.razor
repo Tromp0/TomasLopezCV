@@ -1,0 +1,17 @@
+@inherits LayoutComponentBase
+
+<div class="min-h-screen flex flex-col bg-canvas">
+    <Header />
+    <main class="flex-1">
+        @Body
+    </main>
+    <Footer />
+</div>
+
+<div id="blazor-error-ui"
+     class="hidden fixed bottom-4 right-4 bg-surface border border-wire text-body text-xs px-4 py-3 z-50 max-w-sm"
+     data-nosnippet>
+    <p class="text-danger font-mono mb-1">// unhandled error</p>
+    <a href="." class="text-green underline mr-2">Reload</a>
+    <span class="dismiss text-muted cursor-pointer hover:text-body">×</span>
+</div>

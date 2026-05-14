@@ -1,0 +1,23 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+*.rsuser
+
+## npm / Tailwind
+node_modules/
+
+## ASP.NET
+appsettings.Development.json
+*.pfx
+*.p12
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Build output (Tailwind generated CSS is committed)
+# wwwroot/css/app.css   ← kept in repo (needed for Azure deploy)
