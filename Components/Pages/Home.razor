@@ -1,19 +1,18 @@
 @page "/"
+@inject IStringLocalizer<SharedResource> L
 
 <PageTitle>Tomás López Meza — Backend Engineer · .NET & SAP</PageTitle>
 
 <section class="relative min-h-[calc(100vh-4rem)] flex flex-col justify-center overflow-hidden">
 
-    <!-- Background C# code snippet (decorative) -->
     <div class="absolute inset-0 flex items-center justify-end pr-8 lg:pr-16 pointer-events-none select-none overflow-hidden"
          aria-hidden="true">
         <pre class="font-mono text-body text-[11px] leading-relaxed opacity-[0.05] text-left max-w-md">@(_bgCode)</pre>
     </div>
 
-    <!-- Main content -->
     <div class="relative z-10 max-w-container mx-auto w-full px-6 lg:px-12 py-24 lg:py-32">
 
-        <p class="section-label mb-8">// backend engineer</p>
+        <p class="section-label mb-8">@L["Home_Label"]</p>
 
         <h1 class="font-sans font-semibold leading-[0.9] tracking-tighter mb-8"
             style="font-size: clamp(3.5rem, 9vw, 7.5rem)">
@@ -25,52 +24,46 @@
         <div class="w-12 h-[2px] bg-green mb-8"></div>
 
         <p class="text-body text-lg lg:text-xl font-light leading-relaxed max-w-2xl mb-3">
-            Backend Engineer en SEIDOR. Integro SAP Business One con ecommerce,
-            pasarelas de pago y plataformas externas para empresas de farma,
-            sanidad y retail.
+            @L["Home_Intro1"]
         </p>
         <p class="text-muted text-base leading-relaxed max-w-2xl mb-14">
-            Fuera del trabajo armo bots que hablan con LLMs y sistemas IoT
-            industriales porque me gusta ver hasta dónde se puede llevar la cosa.
+            @L["Home_Intro2"]
         </p>
 
-        <!-- Metrics -->
         <div class="flex flex-wrap items-start gap-x-10 gap-y-6 mb-14 pb-14 border-b border-wire">
             <div>
                 <p class="metric-value">3.5+</p>
-                <p class="metric-label">años de experiencia</p>
+                <p class="metric-label">@L["Home_Metric_YearsLabel"]</p>
             </div>
             <div class="w-px self-stretch bg-wire hidden md:block"></div>
             <div>
                 <p class="metric-value">10+</p>
-                <p class="metric-label">clientes empresariales</p>
+                <p class="metric-label">@L["Home_Metric_ClientsLabel"]</p>
             </div>
             <div class="w-px self-stretch bg-wire hidden md:block"></div>
             <div>
                 <p class="metric-value">4</p>
-                <p class="metric-label">proyectos propios</p>
+                <p class="metric-label">@L["Home_Metric_ProjectsLabel"]</p>
             </div>
             <div class="w-px self-stretch bg-wire hidden md:block"></div>
             <div>
                 <p class="metric-value">100%</p>
-                <p class="metric-label">remoto · disponible</p>
+                <p class="metric-label">@L["Home_Metric_AvailLabel"]</p>
             </div>
         </div>
 
-        <!-- CTAs -->
         <div class="flex flex-wrap gap-4">
             <a href="/projects" class="btn-primary">
-                Ver proyectos
+                @L["Home_Cta_Projects"]
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                 </svg>
             </a>
             <a href="/contact" class="btn-ghost">
-                Contactar
+                @L["Home_Cta_Contact"]
             </a>
         </div>
 
-        <!-- Stack tags -->
         <div class="mt-16 flex flex-wrap gap-2" aria-label="Stack principal">
             @foreach (var tag in _stack)
             {

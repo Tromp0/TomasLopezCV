@@ -53,4 +53,27 @@
   .metric-label {
     @apply text-muted text-xs tracking-widest uppercase mt-1;
   }
+
+  .mobile-nav-link {
+    @apply block font-mono text-xs tracking-widest uppercase text-muted py-3
+           border-b border-wire last:border-0 hover:text-body transition-colors duration-200;
+  }
+
+  .form-label {
+    @apply block font-mono text-xs text-muted tracking-widest uppercase mb-2;
+  }
+
+  .form-input {
+    @apply block w-full bg-surface border border-wire text-body text-sm px-4 py-3
+           placeholder:text-wire focus:outline-none focus:border-green
+           transition-colors duration-200;
+  }
+
+  .form-textarea {
+    @apply resize-none min-h-[140px];
+  }
+
+  .form-error {
+    @apply block font-mono text-xs text-danger mt-1.5;
+  }
 }

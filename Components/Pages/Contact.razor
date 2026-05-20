@@ -1,0 +1,173 @@
+@page "/contact"
+@rendermode InteractiveServer
+@inject IStringLocalizer<SharedResource> L
+@inject IEmailService EmailService
+
+<PageTitle>@L["Nav_Contact"] — Tomás López Meza</PageTitle>
+
+<section class="max-w-container mx-auto px-6 lg:px-12 pt-24 pb-16">
+
+    <p class="section-label mb-4">@L["Contact_Label"]</p>
+    <h1 class="font-sans font-semibold text-4xl lg:text-5xl tracking-tight text-body mb-4">
+        @L["Contact_H1"]
+    </h1>
+    <p class="text-muted text-base max-w-xl mb-16">@L["Contact_Subtitle"]</p>
+
+    <div class="grid lg:grid-cols-[1fr_320px] gap-16 items-start">
+
+        <!-- Formulario -->
+        <div>
+            @if (_submitted)
+            {
+                <div class="border border-green p-6 font-mono text-sm text-green">
+                    <p class="mb-1">// success</p>
+                    <p class="text-body">@L["Contact_Success"]</p>
+                </div>
+            }
+            else
+            {
+                <EditForm Model="_form" OnValidSubmit="HandleSubmit" FormName="contact" novalidate>
+                    <DataAnnotationsValidator />
+
+                    <div class="space-y-6">
+
+                        <div>
+                            <label class="form-label" for="name">@L["Contact_Name"]</label>
+                            <InputText id="name" @bind-Value="_form.Name"
+                                       class="form-input"
+                                       placeholder="Tu nombre" />
+                            <ValidationMessage For="() => _form.Name" class="form-error" />
+                        </div>
+
+                        <div>
+                            <label class="form-label" for="email">@L["Contact_Email"]</label>
+                            <InputText id="email" @bind-Value="_form.Email"
+                                       class="form-input"
+                                       placeholder="tu@email.com" />
+                            <ValidationMessage For="() => _form.Email" class="form-error" />
+                        </div>
+
+                        <div>
+                            <label class="form-label" for="message">@L["Contact_Message"]</label>
+                            <InputTextArea id="message" @bind-Value="_form.Message"
+                                           class="form-input form-textarea"
+                                           placeholder="En qué puedo ayudarte?" />
+                            <ValidationMessage For="() => _form.Message" class="form-error" />
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(_errorMessage))
+                        {
+                            <p class="font-mono text-xs text-danger">// @_errorMessage</p>
+                        }
+
+                        <button type="submit"
+                                class="btn-primary w-full justify-center @(_sending ? "opacity-60 cursor-not-allowed" : "")"
+                                disabled="@_sending">
+                            @if (_sending)
+                            {
+                                <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
+                                </svg>
+                                @L["Contact_Sending"]
+                            }
+                            else
+                            {
+                                @L["Contact_Submit"]
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            }
+                        </button>
+
+                    </div>
+                </EditForm>
+            }
+        </div>
+
+        <!-- Info de contacto -->
+        <div class="space-y-6 lg:pt-2">
+
+            <div class="border border-wire p-5">
+                <p class="font-mono text-xs text-green tracking-widest uppercase mb-3">Email</p>
+                <a href="mailto:tomaslm779@gmail.com"
+                   class="text-body text-sm hover:text-green transition-colors duration-200 break-all">
+                    tomaslm779@gmail.com
+                </a>
+            </div>
+
+            <div class="border border-wire p-5">
+                <p class="font-mono text-xs text-green tracking-widest uppercase mb-3">LinkedIn</p>
+                <a href="https://www.linkedin.com/in/tomas-lopez-904608254/"
+                   target="_blank" rel="noopener noreferrer"
+                   class="text-body text-sm hover:text-green transition-colors duration-200 break-all">
+                    linkedin.com/in/tomas-lopez-904608254
+                </a>
+            </div>
+
+            <div class="border border-wire p-5">
+                <p class="font-mono text-xs text-green tracking-widest uppercase mb-3">GitHub</p>
+                <a href="https://github.com/Tromp0"
+                   target="_blank" rel="noopener noreferrer"
+                   class="text-body text-sm hover:text-green transition-colors duration-200">
+                    github.com/Tromp0
+                </a>
+            </div>
+
+            <div class="border border-wire p-5 bg-surface">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-green animate-pulse" aria-hidden="true"></span>
+                    <span class="font-mono text-xs text-green">disponible · remoto</span>
+                </div>
+                <p class="font-mono text-xs text-muted">Barcelona, España</p>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+@code {
+    [SupplyParameterFromForm(FormName = "contact")]
+    private ContactForm _form { get; set; } = new();
+
+    private bool _sending;
+    private bool _submitted;
+    private string _errorMessage = string.Empty;
+
+    private async Task HandleSubmit()
+    {
+        if (_sending) return;
+        _sending = true;
+        _errorMessage = string.Empty;
+
+        try
+        {
+            await EmailService.SendContactAsync(_form.Name, _form.Email, _form.Message);
+            _submitted = true;
+        }
+        catch
+        {
+            _errorMessage = L["Contact_Error"].Value;
+        }
+        finally
+        {
+            _sending = false;
+        }
+    }
+
+    private sealed class ContactForm
+    {
+        [Required(ErrorMessage = "El nombre es obligatorio")]
+        [StringLength(100)]
+        public string Name { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "El email es obligatorio")]
+        [EmailAddress(ErrorMessage = "Email inválido")]
+        public string Email { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "El mensaje es obligatorio")]
+        [StringLength(2000, MinimumLength = 10, ErrorMessage = "Mínimo 10 caracteres")]
+        public string Message { get; set; } = string.Empty;
+    }
+}

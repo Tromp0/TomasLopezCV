@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+
+  <!-- Nav -->
+  <data name="Nav_About" xml:space="preserve"><value>Sobre mí</value></data>
+  <data name="Nav_Projects" xml:space="preserve"><value>Proyectos</value></data>
+  <data name="Nav_Contact" xml:space="preserve"><value>Contactar</value></data>
+  <data name="Nav_LangToggle" xml:space="preserve"><value>EN</value></data>
+
+  <!-- Common -->
+  <data name="Common_GitHubSoon" xml:space="preserve"><value>GitHub · próximamente</value></data>
+  <data name="Common_PrivateRepo" xml:space="preserve"><value>Proyecto industrial privado · sin repo público</value></data>
+  <data name="Common_PhotoPro" xml:space="preserve"><value>// foto profesional&#10;próximamente</value></data>
+  <data name="Common_PhotoCasual" xml:space="preserve"><value>// foto casual&#10;próximamente</value></data>
+  <data name="Common_FooterAvail" xml:space="preserve"><value>disponible · remoto</value></data>
+  <data name="Common_FooterCopy" xml:space="preserve"><value>© 2025 Tomás López Meza</value></data>
+
+  <!-- Home -->
+  <data name="Home_Label" xml:space="preserve"><value>// backend engineer</value></data>
+  <data name="Home_Intro1" xml:space="preserve"><value>Backend Engineer en SEIDOR. Integro SAP Business One con ecommerce, pasarelas de pago y plataformas externas para empresas de farma, sanidad y retail.</value></data>
+  <data name="Home_Intro2" xml:space="preserve"><value>Fuera del trabajo armo bots que hablan con LLMs y sistemas IoT industriales porque me gusta ver hasta dónde se puede llevar la cosa.</value></data>
+  <data name="Home_Metric_YearsLabel" xml:space="preserve"><value>años de experiencia</value></data>
+  <data name="Home_Metric_ClientsLabel" xml:space="preserve"><value>clientes empresariales</value></data>
+  <data name="Home_Metric_ProjectsLabel" xml:space="preserve"><value>proyectos propios</value></data>
+  <data name="Home_Metric_AvailLabel" xml:space="preserve"><value>remoto · disponible</value></data>
+  <data name="Home_Cta_Projects" xml:space="preserve"><value>Ver proyectos</value></data>
+  <data name="Home_Cta_Contact" xml:space="preserve"><value>Contactar</value></data>
+
+  <!-- About -->
+  <data name="About_Label" xml:space="preserve"><value>// sobre mí</value></data>
+  <data name="About_H1_L1" xml:space="preserve"><value>Backend Engineer.</value></data>
+  <data name="About_H1_L2" xml:space="preserve"><value>Integrador de sistemas.</value></data>
+  <data name="About_Bio1" xml:space="preserve"><value>Soy Tomás. Trabajo como Backend Developer en SEIDOR desde 2023, haciendo integraciones entre SAP Business One y plataformas externas — ecommerce, pasarelas de pago, sistemas de terceros. El tipo de trabajo donde un bug puede bloquear la facturación de una empresa. Eso te obliga a tomártelo en serio.</value></data>
+  <data name="About_Bio2" xml:space="preserve"><value>Antes de eso, monté Trompo3D: un emprendimiento de impresión 3D que arranqué sin saber demasiado de negocios, aprendí bastante por las malas, y eventualmente cerré cuando quedó claro que quería ir más fondo en el desarrollo de software.</value></data>
+  <data name="About_Bio3" xml:space="preserve"><value>Fuera del trabajo armo cosas por curiosidad — un bot que gestiona gastos personales, un sistema IoT para la línea de producción del taller de mi viejo, un trading bot que usa un LLM para tomar decisiones estructuradas. No todos son proyectos perfectos, pero todos me enseñaron algo concreto.</value></data>
+  <data name="About_Bio4" xml:space="preserve"><value>Busco un puesto 100% remoto donde pueda trabajar en sistemas backend reales con un equipo que le importe la calidad del código.</value></data>
+  <data name="About_PhotoPro" xml:space="preserve"><value>// foto profesional&#10;próximamente</value></data>
+  <data name="About_PhotoCasual" xml:space="preserve"><value>// foto casual&#10;próximamente</value></data>
+  <data name="About_Stack_Label" xml:space="preserve"><value>// stack</value></data>
+  <data name="About_Stack_Backend" xml:space="preserve"><value>Backend</value></data>
+  <data name="About_Stack_Enterprise" xml:space="preserve"><value>Enterprise</value></data>
+  <data name="About_Stack_Integrations" xml:space="preserve"><value>Integraciones</value></data>
+  <data name="About_Stack_Scripting" xml:space="preserve"><value>Scripting</value></data>
+  <data name="About_Stack_Infra" xml:space="preserve"><value>Infra</value></data>
+  <data name="About_Stack_Frontend" xml:space="preserve"><value>Frontend</value></data>
+  <data name="About_Timeline_Label" xml:space="preserve"><value>// trayectoria</value></data>
+  <data name="About_TL1_Role" xml:space="preserve"><value>Backend Developer</value></data>
+  <data name="About_TL1_Period" xml:space="preserve"><value>2023 — actualidad</value></data>
+  <data name="About_TL1_Desc" xml:space="preserve"><value>Desarrollo de integraciones entre SAP Business One y plataformas externas para clientes del sector farma, sanidad, retail y alimentación. Refactor de addons monolíticos a arquitectura modular con Dependency Injection. Optimización de procesos batch e implementación de webhooks de Stripe para automatización de pagos.</value></data>
+  <data name="About_TL2_Role" xml:space="preserve"><value>Desarrollador IoT (proyecto colaborativo)</value></data>
+  <data name="About_TL2_Period" xml:space="preserve"><value>2024</value></data>
+  <data name="About_TL2_Desc" xml:space="preserve"><value>Sistema de carga automática de tablas para una línea de producción de zócalos. Desarrollé toda la lógica de control sobre Raspberry Pi Pico: coordinación de motores, pistones neumáticos y sensores, implementada como máquina de estados. El proyecto sigue en producción.</value></data>
+  <data name="About_TL3_Role" xml:space="preserve"><value>Fundador</value></data>
+  <data name="About_TL3_Period" xml:space="preserve"><value>2020 — 2021</value></data>
+  <data name="About_TL3_Desc" xml:space="preserve"><value>Emprendimiento personal de impresión 3D. Gestión completa del negocio: producción, clientes, costos. Aprendí más sobre la realidad de un negocio en un año que en cualquier otro contexto.</value></data>
+  <data name="About_Lang_Label" xml:space="preserve"><value>// idiomas</value></data>
+  <data name="About_Lang1_Name" xml:space="preserve"><value>Español</value></data>
+  <data name="About_Lang1_Level" xml:space="preserve"><value>Nativo</value></data>
+  <data name="About_Lang1_Note" xml:space="preserve"><value>Argentina</value></data>
+  <data name="About_Lang2_Name" xml:space="preserve"><value>Inglés</value></data>
+  <data name="About_Lang2_Level" xml:space="preserve"><value>B2</value></data>
+  <data name="About_Lang2_Note" xml:space="preserve"><value>Lectura técnica fluida</value></data>
+  <data name="About_Lang3_Name" xml:space="preserve"><value>Catalán</value></data>
+  <data name="About_Lang3_Level" xml:space="preserve"><value>Intermedio</value></data>
+  <data name="About_Lang3_Note" xml:space="preserve"><value>Entorno laboral</value></data>
+
+  <!-- Projects -->
+  <data name="Projects_Label" xml:space="preserve"><value>// proyectos</value></data>
+  <data name="Projects_H1" xml:space="preserve"><value>Lo que construí</value></data>
+  <data name="Projects_Subtitle" xml:space="preserve"><value>Trabajo profesional y proyectos propios. Distinto stack, mismo criterio: que funcione en producción.</value></data>
+  <data name="Projects_P1_Cat" xml:space="preserve"><value>IoT · automatización industrial</value></data>
+  <data name="Projects_P1_Title" xml:space="preserve"><value>Cargador automático de tablas</value></data>
+  <data name="Projects_P1_Tagline" xml:space="preserve"><value>Sistema de producción en colaboración con Casademunt Metal</value></data>
+  <data name="Projects_P1_Desc" xml:space="preserve"><value>Lógica de control para una línea de producción de zócalos de aluminio. Mi viejo se encargó de la mecánica; yo desarrollé todo el software sobre Raspberry Pi Pico: coordinación de motores eléctricos, pistones neumáticos y cintas transportadoras a través de sensores de proximidad y barreras ópticas. Implementado como máquina de estados. Sigue en producción.</value></data>
+  <data name="Projects_P1_Privacy" xml:space="preserve"><value>Proyecto industrial privado · sin repo público</value></data>
+  <data name="Projects_P2_Cat" xml:space="preserve"><value>Enterprise backend · integraciones</value></data>
+  <data name="Projects_P2_Title" xml:space="preserve"><value>Integraciones SAP Business One</value></data>
+  <data name="Projects_P2_Tagline" xml:space="preserve"><value>Suite de conectores para ecommerce, pagos y plataformas externos</value></data>
+  <data name="Projects_P2_Desc" xml:space="preserve"><value>Desarrollo de integraciones en SEIDOR para sincronizar SAP Business One con ecommerce, pasarelas de pago y plataformas externas. Clientes en farma (HIPRA), sanidad (Vall d'Hebron), retail y alimentación. Incluye refactor de addon monolítico a arquitectura DLL modular con Dependency Injection y optimización de procesos batch bajo alta carga.</value></data>
+  <data name="Projects_P2_Privacy" xml:space="preserve"><value>Código propietario · no disponible públicamente por confidencialidad de cliente</value></data>
+  <data name="Projects_P3_Cat" xml:space="preserve"><value>Personal finance · bots</value></data>
+  <data name="Projects_P3_Title" xml:space="preserve"><value>Spend-Sensei</value></data>
+  <data name="Projects_P3_Tagline" xml:space="preserve"><value>Bot de Telegram para gestión de gastos personales</value></data>
+  <data name="Projects_P3_Desc" xml:space="preserve"><value>Lo armé porque me cansé de pelearme con Excel. Bot conversacional con manejo de estado, persistencia en SQLite, categorización automática de gastos y generación de reportes periódicos. Arquitectura modular desplegada en VPS Linux con Docker.</value></data>
+  <data name="Projects_P4_Cat" xml:space="preserve"><value>AI · algorithmic trading</value></data>
+  <data name="Projects_P4_Title" xml:space="preserve"><value>AI Crypto Trading Bot</value></data>
+  <data name="Projects_P4_Tagline" xml:space="preserve"><value>Indicadores técnicos + LLM para decisiones de trading estructuradas</value></data>
+  <data name="Projects_P4_Desc" xml:space="preserve"><value>Bot que combina análisis técnico clásico con un LLM que toma la decisión final de trade en JSON estructurado. El modelo recibe señales de indicadores más contexto de mercado y devuelve acción, cantidad y justificación. Incluye dashboard Flask para monitoreo y motor de backtesting.</value></data>
+  <data name="Projects_GithubSoon" xml:space="preserve"><value>GitHub · próximamente</value></data>
+
+  <!-- Contact -->
+  <data name="Contact_Label" xml:space="preserve"><value>// contacto</value></data>
+  <data name="Contact_H1" xml:space="preserve"><value>Hablemos.</value></data>
+  <data name="Contact_Subtitle" xml:space="preserve"><value>Abierto a oportunidades remotas. Respondé en menos de 24 horas.</value></data>
+  <data name="Contact_Name" xml:space="preserve"><value>Nombre</value></data>
+  <data name="Contact_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Contact_Message" xml:space="preserve"><value>Mensaje</value></data>
+  <data name="Contact_Submit" xml:space="preserve"><value>Enviar mensaje</value></data>
+  <data name="Contact_Sending" xml:space="preserve"><value>Enviando...</value></data>
+  <data name="Contact_Success" xml:space="preserve"><value>Mensaje enviado. Te respondo pronto.</value></data>
+  <data name="Contact_Error" xml:space="preserve"><value>Error al enviar. Escribime directo a tomaslm779@gmail.com</value></data>
+  <data name="Contact_OrEmail" xml:space="preserve"><value>o escribime directo</value></data>
+
+</root>

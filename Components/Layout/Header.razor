@@ -1,3 +1,8 @@
+@rendermode InteractiveServer
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> L
+@implements IDisposable
+
 <header class="sticky top-0 z-50 bg-canvas/90 backdrop-blur-sm border-b border-wire">
     <div class="max-w-container mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
 
@@ -5,16 +10,75 @@
             TLM<span class="text-muted animate-pulse">_</span>
         </a>
 
+        <!-- Nav desktop -->
         <nav class="hidden md:flex items-center gap-8" aria-label="Navegación principal">
-            <a href="/about" class="nav-link">Sobre mí</a>
-            <a href="/projects" class="nav-link">Proyectos</a>
-            <a href="/experience" class="nav-link">Experiencia</a>
-            <a href="/blog" class="nav-link">Blog</a>
+            <a href="/about"    class="nav-link @ActiveClass("/about")">@L["Nav_About"]</a>
+            <a href="/projects" class="nav-link @ActiveClass("/projects")">@L["Nav_Projects"]</a>
         </nav>
 
-        <a href="/contact" class="btn-ghost py-2 px-4 text-xs">
-            Contactar
-        </a>
+        <div class="flex items-center gap-3">
+            <!-- Language toggle -->
+            <a href="@CultureUrl()"
+               class="font-mono text-xs text-muted border border-wire px-2.5 py-1
+                      hover:border-green hover:text-green transition-colors duration-200">
+                @L["Nav_LangToggle"]
+            </a>
+
+            <a href="/contact" class="btn-ghost py-2 px-4 text-xs hidden md:inline-flex">
+                @L["Nav_Contact"]
+            </a>
+
+            <!-- Hamburger -->
+            <button class="md:hidden flex flex-col justify-center gap-[5px] w-8 h-8 cursor-pointer"
+                    aria-label="Abrir menú"
+                    aria-expanded="@_menuOpen"
+                    @onclick="ToggleMenu">
+                <span class="block w-full h-px bg-body transition-all duration-200 @(_menuOpen ? "rotate-45 translate-y-[6px]" : "")"></span>
+                <span class="block w-full h-px bg-body transition-all duration-200 @(_menuOpen ? "opacity-0" : "")"></span>
+                <span class="block w-full h-px bg-body transition-all duration-200 @(_menuOpen ? "-rotate-45 -translate-y-[6px]" : "")"></span>
+            </button>
+        </div>
 
     </div>
+
+    <!-- Nav mobile -->
+    @if (_menuOpen)
+    {
+        <div class="md:hidden border-t border-wire bg-canvas">
+            <nav class="flex flex-col px-6 py-4 gap-1" aria-label="Navegación móvil">
+                <a href="/about"    class="mobile-nav-link @ActiveClass("/about")"    @onclick="CloseMenu">@L["Nav_About"]</a>
+                <a href="/projects" class="mobile-nav-link @ActiveClass("/projects")" @onclick="CloseMenu">@L["Nav_Projects"]</a>
+                <div class="border-t border-wire mt-3 pt-3">
+                    <a href="/contact" class="mobile-nav-link text-green" @onclick="CloseMenu">@L["Nav_Contact"]</a>
+                </div>
+            </nav>
+        </div>
+    }
 </header>
+
+@code {
+    private bool _menuOpen;
+
+    protected override void OnInitialized() =>
+        Nav.LocationChanged += OnLocationChanged;
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) => CloseMenu();
+    private void ToggleMenu() => _menuOpen = !_menuOpen;
+    private void CloseMenu() => _menuOpen = false;
+
+    private string ActiveClass(string path)
+    {
+        var current = "/" + Nav.ToBaseRelativePath(Nav.Uri);
+        return current.StartsWith(path, StringComparison.OrdinalIgnoreCase) ? "text-body" : "";
+    }
+
+    private string CultureUrl()
+    {
+        var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        var targetCulture  = currentCulture == "es" ? "en" : "es";
+        var returnUri      = "/" + Nav.ToBaseRelativePath(Nav.Uri);
+        return $"/culture?culture={targetCulture}&redirectUri={Uri.EscapeDataString(returnUri)}";
+    }
+
+    public void Dispose() => Nav.LocationChanged -= OnLocationChanged;
+}

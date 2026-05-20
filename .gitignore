@@ -15,6 +15,9 @@ appsettings.Development.json
 *.pfx
 *.p12
 
+## Secrets
+.env
+
 ## OS
 .DS_Store
 Thumbs.db

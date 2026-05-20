@@ -1,0 +1,164 @@
+@page "/projects"
+@inject IStringLocalizer<SharedResource> L
+
+<PageTitle>@L["Nav_Projects"] — Tomás López Meza</PageTitle>
+
+<section class="max-w-container mx-auto px-6 lg:px-12 pt-24 pb-16">
+
+    <p class="section-label mb-4">@L["Projects_Label"]</p>
+    <h1 class="font-sans font-semibold text-4xl lg:text-5xl tracking-tight text-body mb-4">
+        @L["Projects_H1"]
+    </h1>
+    <p class="text-muted text-base max-w-xl mb-16">@L["Projects_Subtitle"]</p>
+
+    <div class="grid lg:grid-cols-2 gap-px bg-wire">
+
+        @foreach (var project in GetProjects())
+        {
+            <article class="bg-canvas p-8 flex flex-col gap-6 group">
+
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <p class="font-mono text-xs text-green tracking-widest uppercase mb-2">@project.Category</p>
+                        <h2 class="font-sans font-semibold text-xl text-body leading-tight">@project.Title</h2>
+                        <p class="text-muted text-sm mt-1">@project.Tagline</p>
+                    </div>
+                    <span class="font-mono text-4xl font-semibold text-wire select-none shrink-0 leading-none">
+                        @project.Number
+                    </span>
+                </div>
+
+                <div class="border border-wire bg-surface p-5 font-mono text-xs text-muted leading-relaxed min-h-[100px] flex items-center">
+                    <pre class="whitespace-pre-wrap">@project.Diagram</pre>
+                </div>
+
+                <p class="text-body text-sm leading-relaxed">@project.Description</p>
+
+                @if (!string.IsNullOrEmpty(project.PrivacyNote))
+                {
+                    <p class="font-mono text-xs text-muted border-l-2 border-wire pl-3">@project.PrivacyNote</p>
+                }
+
+                <div class="flex flex-wrap gap-2">
+                    @foreach (var tag in project.Stack)
+                    {
+                        <span class="font-mono text-xs border border-wire px-2.5 py-1 text-muted
+                                     group-hover:border-wire/60 transition-colors duration-200">
+                            @tag
+                        </span>
+                    }
+                </div>
+
+                <div class="flex items-center gap-4 mt-auto pt-2 border-t border-wire">
+                    @if (!string.IsNullOrEmpty(project.GitHubUrl))
+                    {
+                        <a href="@project.GitHubUrl" target="_blank" rel="noopener noreferrer"
+                           class="font-mono text-xs text-muted hover:text-green transition-colors duration-200 flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                            </svg>
+                            GitHub
+                        </a>
+                    }
+                    else if (project.GitHubComingSoon)
+                    {
+                        <span class="font-mono text-xs text-wire flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                            </svg>
+                            @L["Projects_GithubSoon"]
+                        </span>
+                    }
+                </div>
+
+            </article>
+        }
+
+    </div>
+</section>
+
+@code {
+    private record Project(
+        string Number, string Category, string Title, string Tagline,
+        string Diagram, string Description, string[] Stack,
+        string? GitHubUrl = null, bool GitHubComingSoon = false, string? PrivacyNote = null
+    );
+
+    private IEnumerable<Project> GetProjects() =>
+    [
+        new(
+            Number:   "01",
+            Category: L["Projects_P1_Cat"],
+            Title:    L["Projects_P1_Title"],
+            Tagline:  L["Projects_P1_Tagline"],
+            Diagram: """
+                      [Sensor proximidad] ──► Pico W
+                      [Barrera óptica   ] ──► Pico W
+                                               │
+                                     ┌─────────▼──────────┐
+                                     │   Máquina estados  │
+                                     │  carga → compacta  │
+                                     │  depósito → espera │
+                                     └────────────────────┘
+                                          │         │
+                                     [Motor]  [Pistón neumático]
+                      """,
+            Description: L["Projects_P1_Desc"],
+            Stack:    ["MicroPython", "Raspberry Pi Pico", "GPIO", "Sensores", "Neumática"],
+            PrivacyNote: L["Projects_P1_Privacy"]
+        ),
+        new(
+            Number:   "02",
+            Category: L["Projects_P2_Cat"],
+            Title:    L["Projects_P2_Title"],
+            Tagline:  L["Projects_P2_Tagline"],
+            Diagram: """
+                      WooCommerce ──┐
+                      Stripe      ──┼──► API REST (C#) ──► SAP Service Layer
+                      Webhooks    ──┘                           │
+                                                          HANA / SQL Server
+                      """,
+            Description: L["Projects_P2_Desc"],
+            Stack:    ["C#", ".NET", "SAP DI API", "Service Layer", "UI API", "Stripe", "WooCommerce", "SQL Server", "HANA"],
+            PrivacyNote: L["Projects_P2_Privacy"]
+        ),
+        new(
+            Number:   "03",
+            Category: L["Projects_P3_Cat"],
+            Title:    L["Projects_P3_Title"],
+            Tagline:  L["Projects_P3_Tagline"],
+            Diagram: """
+                      Telegram ──► Bot Handler
+                                       │
+                                 Estado conversacional
+                                       │
+                               ┌───────┴────────┐
+                           Categorías       Reportes
+                               │                │
+                           SQLite DB       Resúmenes
+                      """,
+            Description: L["Projects_P3_Desc"],
+            Stack:    ["Python", "Telegram Bot API", "SQLite", "Docker", "Linux VPS"],
+            GitHubComingSoon: true
+        ),
+        new(
+            Number:   "04",
+            Category: L["Projects_P4_Cat"],
+            Title:    L["Projects_P4_Title"],
+            Tagline:  L["Projects_P4_Tagline"],
+            Diagram: """
+                      EMA + RSI + MACD
+                             │
+                        Contexto de mercado
+                             │
+                          Gemini API ──► Decisión JSON
+                             │              │
+                        Dashboard       Ejecución
+                         (Flask)         (CCXT)
+                      """,
+            Description: L["Projects_P4_Desc"],
+            Stack:    ["Python", "CCXT", "pandas", "Gemini API", "Flask", "Docker"],
+            GitHubComingSoon: true
+        ),
+    ];
+}

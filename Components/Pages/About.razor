@@ -1,0 +1,157 @@
+@page "/about"
+@inject IStringLocalizer<SharedResource> L
+
+<PageTitle>@L["Nav_About"] — Tomás López Meza</PageTitle>
+
+<!-- BIO -->
+<section class="max-w-container mx-auto px-6 lg:px-12 pt-24 pb-16">
+
+    <p class="section-label mb-8">@L["About_Label"]</p>
+
+    <div class="grid lg:grid-cols-[1fr_280px] gap-16 items-start">
+
+        <div>
+            <h1 class="font-sans font-semibold text-4xl lg:text-5xl tracking-tight text-body mb-6">
+                @L["About_H1_L1"]<br>
+                <span class="text-muted font-light">@L["About_H1_L2"]</span>
+            </h1>
+
+            <div class="w-12 h-[2px] bg-green mb-8"></div>
+
+            <div class="space-y-5 text-base leading-relaxed max-w-2xl">
+                <p class="text-body">@L["About_Bio1"]</p>
+                <p class="text-muted">@L["About_Bio2"]</p>
+                <p class="text-muted">@L["About_Bio3"]</p>
+                <p class="text-muted">@L["About_Bio4"]</p>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <div class="aspect-square bg-surface border border-wire flex items-center justify-center">
+                <span class="font-mono text-xs text-muted text-center px-4 whitespace-pre-line">@L["About_PhotoPro"]</span>
+            </div>
+            <div class="aspect-square bg-surface border border-wire flex items-center justify-center">
+                <span class="font-mono text-xs text-muted text-center px-4 whitespace-pre-line">@L["About_PhotoCasual"]</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<div class="border-t border-wire"></div>
+
+<!-- STACK -->
+<section class="max-w-container mx-auto px-6 lg:px-12 py-16">
+
+    <p class="section-label mb-10">@L["About_Stack_Label"]</p>
+
+    <div class="space-y-8">
+        @foreach (var group in GetStack())
+        {
+            <div class="grid sm:grid-cols-[160px_1fr] gap-4 items-start">
+                <span class="font-mono text-xs text-muted tracking-widest uppercase pt-1">@group.Category</span>
+                <div class="flex flex-wrap gap-2">
+                    @foreach (var tech in group.Items)
+                    {
+                        <span class="font-mono text-xs border border-wire px-3 py-1.5 text-body
+                                     hover:border-green hover:text-green transition-colors duration-200 cursor-default">
+                            @tech
+                        </span>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+</section>
+
+<div class="border-t border-wire"></div>
+
+<!-- TIMELINE -->
+<section class="max-w-container mx-auto px-6 lg:px-12 py-16">
+
+    <p class="section-label mb-10">@L["About_Timeline_Label"]</p>
+
+    <div class="relative">
+        <div class="absolute left-0 top-2 bottom-2 w-px bg-wire hidden sm:block"></div>
+
+        <div class="space-y-10 sm:pl-10">
+            @foreach (var item in GetTimeline())
+            {
+                <div class="relative">
+                    <div class="absolute -left-[2.65rem] top-1.5 w-2 h-2 border border-green bg-canvas hidden sm:block"></div>
+
+                    <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2">
+                        <h3 class="font-sans font-semibold text-body text-lg">@item.Role</h3>
+                        <span class="font-mono text-xs text-green">@item.Period</span>
+                    </div>
+                    <p class="font-mono text-sm text-muted mb-3">@item.Company</p>
+                    <p class="text-body text-sm leading-relaxed max-w-2xl">@item.Description</p>
+                    @if (item.Tags.Length > 0)
+                    {
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            @foreach (var tag in item.Tags)
+                            {
+                                <span class="font-mono text-xs text-muted border border-wire px-2 py-0.5">@tag</span>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+</section>
+
+<div class="border-t border-wire"></div>
+
+<!-- IDIOMAS -->
+<section class="max-w-container mx-auto px-6 lg:px-12 py-16">
+
+    <p class="section-label mb-10">@L["About_Lang_Label"]</p>
+
+    <div class="flex flex-wrap gap-6">
+        @foreach (var lang in GetLanguages())
+        {
+            <div class="border border-wire p-5 min-w-[160px]">
+                <p class="font-sans font-semibold text-body text-base mb-1">@lang.Name</p>
+                <p class="font-mono text-xs text-green">@lang.Level</p>
+                <p class="font-mono text-xs text-muted mt-1">@lang.Note</p>
+            </div>
+        }
+    </div>
+
+</section>
+
+@code {
+    private record StackGroup(string Category, string[] Items);
+    private record TimelineItem(string Role, string Company, string Period, string Description, string[] Tags);
+    private record Language(string Name, string Level, string Note);
+
+    private IEnumerable<StackGroup> GetStack() =>
+    [
+        new(L["About_Stack_Backend"],      [".NET 8", "C#", "ASP.NET Core", "VB.NET", "Blazor Server"]),
+        new(L["About_Stack_Enterprise"],   ["SAP Business One", "DI API", "Service Layer", "UI API", "SQL Server", "HANA"]),
+        new(L["About_Stack_Integrations"], ["Stripe API", "WooCommerce", "Webhooks", "REST APIs"]),
+        new(L["About_Stack_Scripting"],    ["Python", "Telegram Bot API", "MicroPython", "pandas", "CCXT"]),
+        new(L["About_Stack_Infra"],        ["Docker", "Azure", "Linux VPS", "GitHub Actions", "Oracle Cloud"]),
+        new(L["About_Stack_Frontend"],     ["Razor Pages", "Tailwind CSS", "HTML/CSS", "JavaScript"]),
+    ];
+
+    private IEnumerable<TimelineItem> GetTimeline() =>
+    [
+        new(L["About_TL1_Role"], "SEIDOR · Barcelona",         L["About_TL1_Period"], L["About_TL1_Desc"],
+            ["C#", ".NET", "SAP B1", "Stripe", "WooCommerce", "SQL Server", "HANA"]),
+        new(L["About_TL2_Role"], "Casademunt Metal · Artés",   L["About_TL2_Period"], L["About_TL2_Desc"],
+            ["MicroPython", "Raspberry Pi Pico", "IoT"]),
+        new(L["About_TL3_Role"], "Trompo3D · Barcelona",       L["About_TL3_Period"], L["About_TL3_Desc"],
+            []),
+    ];
+
+    private IEnumerable<Language> GetLanguages() =>
+    [
+        new(L["About_Lang1_Name"], L["About_Lang1_Level"], L["About_Lang1_Note"]),
+        new(L["About_Lang2_Name"], L["About_Lang2_Level"], L["About_Lang2_Note"]),
+        new(L["About_Lang3_Name"], L["About_Lang3_Level"], L["About_Lang3_Note"]),
+    ];
+}
